@@ -59,15 +59,15 @@ fun BoltCircleScreen() {
             // Visual preview
             Card(modifier = Modifier.fillMaxWidth().height(200.dp)) {
                 Canvas(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-                    val maxCoord = points.maxOf { max(abs(it.x), abs(it.y)) }
-                    val scale = (size.minDimension / 2 * 0.8) / maxCoord.toFloat()
+                    val maxCoord = points.maxOf { max(abs(it.x), abs(it.y)) }.toFloat()
+                    val scale = (size.minDimension / 2 * 0.8f) / maxCoord
                     val centerX = size.width / 2
                     val centerY = size.height / 2
 
                     // Draw circle
                     drawCircle(
                         color = Color.Gray,
-                        radius = (maxCoord * scale),
+                        radius = maxCoord * scale,
                         center = Offset(centerX, centerY),
                         style = Stroke(width = 1f)
                     )
@@ -84,8 +84,8 @@ fun BoltCircleScreen() {
                     }
 
                     // Draw center crosshair
-                    drawLine(Color.Gray, Offset(centerX - 10, centerY), Offset(centerX + 10, centerY))
-                    drawLine(Color.Gray, Offset(centerX, centerY - 10), Offset(centerX, centerY + 10))
+                    drawLine(Color.Gray, Offset(centerX - 10f, centerY), Offset(centerX + 10f, centerY))
+                    drawLine(Color.Gray, Offset(centerX, centerY - 10f), Offset(centerX, centerY + 10f))
                 }
             }
 
