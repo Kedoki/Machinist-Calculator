@@ -49,13 +49,13 @@ class CalculatorEngine {
                     tokens.add(s.substring(start, i))
                     continue
                 }
+                c == 'π' -> { tokens.add("pi"); i++ }
                 c.isLetter() -> {
                     val start = i
                     while (i < s.length && s[i].isLetter()) i++
                     tokens.add(s.substring(start, i))
                     continue
                 }
-                c == 'π' -> { tokens.add("pi"); i++ }
                 c in "+-*/^%()" -> { tokens.add(c.toString()); i++ }
                 else -> throw IllegalArgumentException("Unexpected character: $c")
             }

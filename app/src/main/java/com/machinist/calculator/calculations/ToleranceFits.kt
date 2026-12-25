@@ -169,13 +169,13 @@ object ToleranceFits {
 
         val itValue = isoToleranceMicrometers(nominalMm, grade) / 1000.0 // convert μm to mm
 
-        return when (letter.uppercaseChar()) {
-            // Holes
+        return when (letter) {
+            // Holes (uppercase)
             'H' -> Pair(itValue, 0.0)           // H: lower deviation = 0
             'G' -> Pair(itValue, 0.005)         // simplified
             'F' -> Pair(itValue, 0.010)
             'E' -> Pair(itValue, 0.020)
-            // Shafts
+            // Shafts (lowercase)
             'g' -> Pair(-0.005, -0.005 - itValue)
             'f' -> Pair(-0.010, -0.010 - itValue)
             'e' -> Pair(-0.020, -0.020 - itValue)

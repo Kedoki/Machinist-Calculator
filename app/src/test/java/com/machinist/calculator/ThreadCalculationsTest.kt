@@ -64,9 +64,13 @@ class ThreadCalculationsTest {
     @Test
     fun imperialTapDrill() {
         // 1/4-20 at 75% engagement
+        // Formula: D - 2 × 0.54127 × P × 0.75 = 0.25 - 1.08254 × 0.05 × 0.75 = 0.2094"
         val tapDrill = ThreadCalculations.tapDrillSize(0.25, 0.05, 75.0)
-        // Should be close to #7 drill (0.201")
-        assertEquals(0.201, tapDrill, 0.005)
+        assertEquals(0.2094, tapDrill, 0.001)
+
+        // At 100% engagement, should equal basic minor diameter
+        val fullThread = ThreadCalculations.tapDrillSize(0.25, 0.05, 100.0)
+        assertEquals(0.1959, fullThread, 0.001)
     }
 
     @Test
