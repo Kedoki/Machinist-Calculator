@@ -23,7 +23,7 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object BoltCircle : Screen("bolt_circle", "Bolt Circle", Icons.Filled.GridOn)
     object Triangle : Screen("triangle", "Triangle", Icons.Filled.ChangeHistory)
     object Tolerances : Screen("tolerances", "Tolerances", Icons.Filled.Straighten)
-    object Reference : Screen("reference", "Reference", Icons.AutoMirrored.Filled.MenuBook)
+    object Reference : Screen("reference", "Reference", Icons.Filled.MenuBook)
 }
 
 val allScreens = listOf(
